@@ -1,0 +1,6 @@
+{
+  "name": "Trigon",
+  "description": "An expressive three-way triangular MIDI controller and morphing browser synthesizer powered by Web Audio and Web MIDI.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

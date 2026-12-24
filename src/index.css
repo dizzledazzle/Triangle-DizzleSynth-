@@ -1,0 +1,123 @@
+@import "tailwindcss";
+@custom-variant dark (&:where(.dark, .dark *));
+
+@theme {
+  --font-sans: "DM Sans", system-ui, -apple-system, sans-serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, SFMono-Regular, monospace;
+
+  --color-axis-a: #e85d4a;
+  --color-axis-b: #d99b26;
+  --color-axis-c: #2ea396;
+}
+
+:root {
+  --bg-canvas: #f5f4f0;
+  --bg-surface: #eceae3;
+  --bg-elevated: #ffffff;
+  --border-hairline: rgba(18, 20, 24, 0.12);
+  --border-strong: rgba(18, 20, 24, 0.24);
+  --text-primary: #141518;
+  --text-secondary: #52555c;
+  --text-muted: #767a84;
+}
+
+.dark {
+  --bg-canvas: #0e1013;
+  --bg-surface: #15181d;
+  --bg-elevated: #1c2027;
+  --border-hairline: rgba(242, 240, 235, 0.1);
+  --border-strong: rgba(242, 240, 235, 0.22);
+  --text-primary: #f2f0eb;
+  --text-secondary: #a8acb5;
+  --text-muted: #6f7480;
+}
+
+@layer base {
+  html,
+  body {
+    font-family: var(--font-sans);
+    background-color: var(--bg-canvas);
+    color: var(--text-primary);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    overflow-x: hidden;
+  }
+
+  .dark body {
+    letter-spacing: 0.005em;
+  }
+
+  button,
+  a,
+  input,
+  select {
+    outline-color: #e85d4a;
+  }
+}
+
+/* Precision hardware range sliders */
+input[type="range"].trigon-slider {
+  -webkit-appearance: none;
+  appearance: none;
+  height: 20px;
+  background: transparent;
+  cursor: pointer;
+}
+
+input[type="range"].trigon-slider::-webkit-slider-runnable-track {
+  height: 2px;
+  background: var(--border-strong);
+  border-radius: 1px;
+}
+
+input[type="range"].trigon-slider::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 12px;
+  height: 12px;
+  border-radius: 9999px;
+  background: var(--text-primary);
+  margin-top: -5px;
+  border: 2px solid var(--bg-canvas);
+  transition: transform 140ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+input[type="range"].trigon-slider:hover::-webkit-slider-thumb,
+input[type="range"].trigon-slider:focus-visible::-webkit-slider-thumb {
+  transform: scale(1.22);
+}
+
+input[type="range"].trigon-slider::-moz-range-track {
+  height: 2px;
+  background: var(--border-strong);
+  border-radius: 1px;
+}
+
+input[type="range"].trigon-slider::-moz-range-thumb {
+  width: 12px;
+  height: 12px;
+  border-radius: 9999px;
+  background: var(--text-primary);
+  border: 2px solid var(--bg-canvas);
+  transition: transform 140ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+input[type="range"].trigon-slider:focus-visible {
+  outline: none;
+}
+
+/* Accessible focus rings */
+:focus-visible {
+  outline: 2px solid var(--color-axis-a);
+  outline-offset: 2px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
